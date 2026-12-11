@@ -1,0 +1,2 @@
+# Harici kütüphane gerekmiyor: proje yalnızca Python standart kütüphanesini
+# (csv, pathlib) kullanır. Python 3.8 veya üzeri yeterlidir.
