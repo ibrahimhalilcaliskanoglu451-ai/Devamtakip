@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.venv/
+# Program çalışırken otomatik oluşturulan rapor dosyası
+data/risk_raporu.txt
