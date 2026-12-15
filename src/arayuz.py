@@ -45,7 +45,7 @@ def devamsizlik_ekle(ogrenciler):
     if ogrenci is None:
         print("Hata: bu numarada öğrenci yok.")
         return
-    saat = sayi_al("Eklenecek saat (1-8): ", 1, 8)
+    saat = sayi_al("Eklenecek saat (1-10): ", 1, 10)
     ogrenci.devamsizlik_ekle(saat)
     print(f"{ogrenci.ad_soyad} için {saat} saat eklendi.")
 
