@@ -1,6 +1,14 @@
-"""DevamTakip: devamsızlık takip ve risk analizi. Çalıştır: python main.py"""
+"""DevamTakip: devamsızlık takip ve risk analizi.
 
-from src.arayuz import calistir
+Pencereli arayüz: python main.py   |   Konsol menüsü: python main.py konsol
+"""
+
+import sys
+
+from src import arayuz, gui
 
 if __name__ == "__main__":
-    calistir()
+    if "konsol" in sys.argv:
+        arayuz.calistir()
+    else:
+        gui.calistir()
