@@ -16,6 +16,7 @@ sürerse dönem sonunda kaç saate ulaşacağını tahmin eder ve öğrencileri
 `KALDI` / `RISKLI` / `NORMAL` olarak sıralar. Rapor dosyaya da yazılır.
 
 ## Özellikler
+- **Pencereli (grafik) arayüz:** renkli öğrenci tablosu ve düğmeler (tkinter)
 - CSV'den öğrenci okuma (hatalı/eksik satırlar atlanır, program çökmez)
 - Öğrencileri listeleme, devamsızlık saati ekleme, yeni öğrenci ekleme
 - Risk analizi: durum + dönem sonu tahmini, en riskliden başlayarak sıralama
@@ -26,9 +27,10 @@ sürerse dönem sonunda kaç saate ulaşacağını tahmin eder ve öğrencileri
 Gerekli: Python 3.8+ (harici kütüphane yok).
 
 ```bash
-git clone https://github.com/<kullanici-adi>/devamtakip.git
+git clone https://github.com/ibrahimhalilcaliskanoglu451-ai/devamtakip.git
 cd devamtakip
-python main.py
+python main.py          # pencereli arayüz açılır
+python main.py konsol   # eski konsol menüsü
 ```
 
 ## Klasör yapısı
@@ -40,7 +42,8 @@ devamtakip/
 │   ├── ogrenci.py           # Ogrenci sınıfı
 │   ├── veri_islemleri.py    # CSV okuma/yazma, öğrenci arama, rapor dosyası
 │   ├── analiz.py            # Durum belirleme, dönem sonu tahmini, sıralama
-│   └── arayuz.py            # Konsol menüsü ve girdi doğrulama
+│   ├── arayuz.py            # Konsol menüsü ve girdi doğrulama
+│   └── gui.py               # Pencereli arayüz (tkinter, Pencere sınıfı)
 ├── data/ogrenciler.csv      # Örnek veri
 └── docs/                    # Rapor (PDF), sunum, diyagramlar
 ```
@@ -48,10 +51,16 @@ devamtakip/
 ## Ekip ve görevler
 | Üye | Sorumlu olduğu bölüm / modül | Teknoloji ve yapılar |
 |---|---|---|
-| İbrahim Halil Çalışkanoğlu (tek kişilik proje) | `ogrenci.py`, `veri_islemleri.py`, `analiz.py`, `arayuz.py`, `main.py` | Sınıflar, `csv` modülü, liste/sözlük, `try/except`, döngüler, sıralama, dosya işlemleri |
+| İbrahim Halil Çalışkanoğlu (tek kişilik proje) | `ogrenci.py`, `veri_islemleri.py`, `analiz.py`, `arayuz.py`, `gui.py`, `main.py` | Sınıflar, `tkinter`, `csv` modülü, liste/sözlük, `try/except`, döngüler, sıralama, dosya işlemleri |
 
 ## Örnek çıktı
-![Örnek çıktı](docs/ornek_cikti.png)
+Pencereli arayüz:
+
+![Pencereli arayüz](docs/ornek_gui.png)
+
+Konsol menüsü:
+
+![Konsol çıktısı](docs/ornek_cikti.png)
 
 ## Not
 Yapay zekâ aracı (Claude) kod taslağı, diyagram ve rapor/sunum taslağı için
