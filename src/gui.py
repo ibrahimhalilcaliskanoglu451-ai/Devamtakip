@@ -19,7 +19,7 @@ class Pencere:
         self.ogrenciler = ogrenciler
         self.kok = tk.Tk()
         self.kok.title("DevamTakip - Devamsızlık Risk Analizi")
-        self.kok.geometry("780x470")
+        self.kok.geometry("880x470")
         self.kok.protocol("WM_DELETE_WINDOW", self.kapat)
         self.gecen_saat = tk.IntVar(value=28)
         self.durum_yazisi = tk.StringVar(value="Hazır.")
@@ -48,7 +48,8 @@ class Pencere:
                     command=self.tabloyu_yenile).pack(side="left", padx=5)
         for yazi, komut in (("Analiz et ve rapor yaz", self.analiz_et),
                             ("Devamsızlık ekle", self.devamsizlik_ekle),
-                            ("Yeni öğrenci", self.ogrenci_ekle)):
+                            ("Yeni öğrenci", self.ogrenci_ekle),
+                            ("Öğrenciyi sil", self.ogrenci_sil)):
             ttk.Button(cerceve, text=yazi, command=komut).pack(side="left",
                                                                padx=5)
         ttk.Label(self.kok, textvariable=self.durum_yazisi).pack(
@@ -123,6 +124,19 @@ class Pencere:
             self.ogrenciler.append(Ogrenci(numara, ad_soyad))
             self.tabloyu_yenile()
             self.durum_yazisi.set("Öğrenci eklendi.")
+
+    def ogrenci_sil(self):
+        """Tabloda seçili öğrenciyi onay alarak siler."""
+        secili = self.tablo.selection()
+        if not secili:
+            self.durum_yazisi.set("Önce tablodan bir öğrenci seçin.")
+            return
+        ogrenci = veri_islemleri.ogrenci_bul(self.ogrenciler, secili[0])
+        if messagebox.askyesno("Öğrenciyi sil",
+                               f"{ogrenci.ad_soyad} silinsin mi?"):
+            veri_islemleri.ogrenci_sil(self.ogrenciler, ogrenci.numara)
+            self.tabloyu_yenile()
+            self.durum_yazisi.set(f"{ogrenci.ad_soyad} silindi.")
 
     def kapat(self):
         """Verileri CSV'ye kaydeder ve pencereyi kapatır."""

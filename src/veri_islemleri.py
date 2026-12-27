@@ -37,6 +37,15 @@ def ogrenci_bul(ogrenciler, numara):
     return None
 
 
+def ogrenci_sil(ogrenciler, numara):
+    """Numarası verilen öğrenciyi listeden siler; silindiyse True verir."""
+    ogrenci = ogrenci_bul(ogrenciler, numara)
+    if ogrenci is None:
+        return False
+    ogrenciler.remove(ogrenci)
+    return True
+
+
 def ogrencileri_kaydet(dosya_yolu, ogrenciler):
     """Öğrencileri CSV'ye yazar; başarılıysa True döndürür."""
     try:
