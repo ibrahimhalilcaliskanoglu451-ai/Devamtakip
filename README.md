@@ -18,7 +18,7 @@ sürerse dönem sonunda kaç saate ulaşacağını tahmin eder ve öğrencileri
 ## Özellikler
 - **Pencereli (grafik) arayüz:** renkli öğrenci tablosu ve düğmeler (tkinter)
 - CSV'den öğrenci okuma (hatalı/eksik satırlar atlanır, program çökmez)
-- Öğrencileri listeleme, devamsızlık saati ekleme, yeni öğrenci ekleme
+- Öğrencileri listeleme, devamsızlık saati ekleme, yeni öğrenci ekleme, öğrenci silme (onaylı)
 - Risk analizi: durum + dönem sonu tahmini, en riskliden başlayarak sıralama
 - Raporu ekrana yazma ve `data/risk_raporu.txt` dosyasına kaydetme
 - Tüm girdiler doğrulanır (sayı aralığı, boş metin, var olmayan numara)
